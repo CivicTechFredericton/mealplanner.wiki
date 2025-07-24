@@ -1,5 +1,5 @@
 
-# Implementation of Social Login Use Case:
+# Social Login Workflow
 ## Description:
 Add Google and Facebook login support alongside the existing standard login (username/password), allowing users the flexibility to access the Mealplanner application through their preferred login method.
 
