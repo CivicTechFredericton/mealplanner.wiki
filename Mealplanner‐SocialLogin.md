@@ -20,7 +20,8 @@ Add Google and Facebook login support alongside the existing standard login (use
 	- Registered user's data should be viewed in the Users page of Admin UI.
 	- The user’s status is set to “Pending” by default to await activation in the application.
 	- Admin should have access to edit/delete the users anytime.
-	- Registered users should be log-in to the application either with credentials or Social Login.
+	- Registered users should be log-in to the application either with standard login or Social Login.
+	- Registered users can create meal-plans with their status being "Pending".
 - **Alternate Flow:**
 	- A1: System displays appropriate error messages for missing/invalid inputs.
 	- A2: If email already exists in the system, display a message: "User/Email already exists".
@@ -53,7 +54,8 @@ Add Google and Facebook login support alongside the existing standard login (use
 	- Bulk Uploaded client data should be viewed in the Users page of Admin UI.
 	- The user’s status are set to “Pending” by default to await activation in the application.
 	- Admin should have access to edit/delete the users anytime.
-	- Users should be log-in to the application either with credentials or Social Login.
+	- Users should be log-in to the application either with standard login or Social Login.
+	- Registered users can create meal-plans with their status being "Pending".
 - **Alternate Flow:**
 	- A1: System displays appropriate error messages for missing/invalid inputs (Full Name, EmailID).
 	- A2: No Frontend and wiring implementation required. Write a script at backend with the 700 emailIDs shared by Greener Village.
@@ -66,7 +68,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 - **Use Case Name:** Existing User in the application<!-- no space: same paragraph -->
 - **Actor(s):** Developer (Backend)
 - **Description:** This use case describes the steps a developer takes to ease the flow for existing users to access the application.
-- **Preconditions:** The admin must be logged in to the Mealplanner Admin application.
+- **Preconditions:** Good choice to perform this operation in the backend by writing script.
 - **Main Flow: Backend**
 	1. Read the records from Person table with no status and update the status to "Active".
 	2. Check the last table in the database that has the timestamp for each user.
