@@ -1,11 +1,10 @@
 
-***
 # Implementation of Social Login Use Case:
 ## Description:
 Add Google and Facebook login support alongside the existing standard login (username/password), allowing users the flexibility to access the Mealplanner application through their preferred login method.
 
 ## Use Cases:
-- **Use Case ID:** UC-001
+### **Use Case ID:** UC-001
 - **Use Case Name:** Register New User<!-- no space: same paragraph -->
 - **Actor(s):** Admin
 - **Description:** This use case describes the steps an admin takes to register a new user with their emailID to the Mealplanner application.
@@ -36,7 +35,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 
 <br>
 
-- **Use Case ID:** UC-002
+### **Use Case ID:** UC-002
 - **Use Case Name:** Email Bulk Upload
 - **Actor(s):** Admin
 - **Description:** This use case describes the steps an admin takes to bulk-upload clients to the Mealplanner application
@@ -65,7 +64,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 
 <br>
 
-- **Use Case ID:** UC-003
+### **Use Case ID:** UC-003
 - **Use Case Name:** Login with Google
 - **Actor(s):** User (Client, Admin, Meal Designer)
 - **Description:** This use case describes the steps a user takes to log in to the Mealplanner application using their registered Google account.
@@ -93,7 +92,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 
 <br>
 
-- **Use Case ID:** UC-004
+### **Use Case ID:** UC-004
 - **Use Case Name:** Login with Facebook
 - **Actor(s):** User (Client, Admin, Meal Designer)
 - **Description:** This use case describes the steps a user takes to log in to the Mealplanner application using their registered Facebook account.
@@ -120,7 +119,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 
 <br>
 
-- **Use Case ID:** UC-005
+### **Use Case ID:** UC-005
 - **Use Case Name:** Meal Planner Login<!-- no space: same paragraph -->
 - **Actor(s):** User (Client, Admin, Meal Designer)
 - **Description:** This use case describes the backend operations to be performed once the new/existing user log-in to application
@@ -143,6 +142,3 @@ Add Google and Facebook login support alongside the existing standard login (use
 	  - The above social_login creation is for first time users of social login. For frequent social login, does the record to be updated?
 	  - **A:** When the existing user logs in after we push the latest release, the timestamp is derived based on the request and response when the user actually logs in and that timestamp is stored in the `app.session` table as a record.
 	  - **A:** If the same user should login with Gmail and Facebook, create a 2 separate records in `app.social_login` table one for Google and another for Facebook login.
-
-
-
