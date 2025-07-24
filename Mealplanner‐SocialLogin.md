@@ -60,106 +60,89 @@ Add Google and Facebook login support alongside the existing standard login (use
 	- A1: System displays appropriate error messages for missing/invalid inputs (Full Name, EmailID).
 	- A2: No Frontend and wiring implementation required. Write a script at backend with the 700 emailIDs shared by Greener Village.
 - **Notes:** 
-	- **Q/A:** When to create a record in `app.private.account` when the user is created during email bulk-upload.
+	- **Q/A:** When to create a record in `app.private.account` when the user is created during email bulk-upload?
+	- **A:** No password is created for bulk upload of email case because we assume it is only going to be social login.
 
 <br>
 
 - **Use Case ID:** UC-003
-- **Use Case Name:** Existing User in the application<!-- no space: same paragraph -->
-- **Actor(s):** Developer (Backend)
-- **Description:** This use case describes the steps a developer takes to ease the flow for existing users to access the application.
-- **Preconditions:** Good choice to perform this operation in the backend by writing script.
-- **Main Flow: Backend**
-	1. Read the records from Person table with no status and update the status to "Active".
-	2. Check the last table in the database that has the timestamp for each user.
-	3. Create the record in Session table that records the last `timestamp` and `auth_channel` - (Standard login or Social login) of that user.
-	4. If the `auth_channel` is not known - default set to standard login.
-- **Postconditions:** 
-	- A existing user set to Active along with recording the log in Sessions table.
-- **Notes:** 
-	- **Q/A:**
-	  - How to know the `auth_channel` they used to login.
-	  - Should admin have access to this workflow to update existing users status to Active.
-	 
-<br>
-
-- **Use Case ID:** UC-004
 - **Use Case Name:** Login with Google
-- **Actor(s):** User
+- **Actor(s):** User (Client, Admin, Meal Designer)
 - **Description:** This use case describes the steps a user takes to log in to the Mealplanner application using their registered Google account.
 - **Preconditions:**
 	- The user must be registered by an admin using their emailID.
-	- The user is assigned only one login mode: either Google or Facebook.
-	- The new user's initial status in the database is "Pending" for new users, "Active" for existing users.
-- **Postconditions:**
-	- The user successfully logs in to the Mealplanner application using Google authentication.
-	- Upon accepting the Terms & Conditions, the new user's status is updated to "Active".
-	- Existing users who have already accepted the Terms & Conditions retain their current status.
+	- Only new user's initial status in `app.person` table is "Pending".
+	- Existing user's log-in for the 1st time after app release will have status to "Pending" in `app.person`.
 - **Main Flow - Meal Planner UI:**
 	1. User clicks the "Continue with Google" button on the login page.
 	2. The system initiates Google OAuth and authenticates the user's email.
-	3. The backend verifies if the email exists in the system.
-	4. If valid, access is granted, and the user is redirected to the "Terms & Conditions" page.
-	5. User reads and either accepts or rejects the Terms & Conditions:
-		a. If the user rejects, they are redirected back to the login page.
-		b. If the user accepts and their current status is "Pending", the system updates their status to "Active".
-		c. If the user is already Active, no change to status occurs.
-	6. The user is granted access to the Mealplanner application dashboard.
+	3. The backend verifies if the email exists in `app.person` table.
+	4. If valid and with successful authentication access is granted, and the user is redirected to the "Terms & Conditions" page.
+	5. User status update during Google login:
+		a. If the user's current status is "Pending", the system updates their status to "Active".
+		b. If the user is already Active, no change to status occurs.
+	6. User's log-in `timestamp` and `auth_channel` will be recorded in `app.session` table for every login.
+	6. The user is granted access to the Mealplanner application.
+- **Postconditions:**
+	- The user successfully logs in to the Mealplanner application using Google authentication.
 - **Alternate Flow:**
-	A1: If the email is not registered or the login mode does not match to Google, display an error: "This email is not authorized for Google login."
+	A1: If the email is not registered display an error: "This email is not authorized for Google login."
 - **Notes:**
 	1. **Q/A:** A registered user can log in only through the assigned login method.
-	2. The Terms & Conditions must be accepted to activate the user account firs-time Google login users.
+	2. **A:** The same user can login with Google or Facebook or password.
+
+<br>
+
+- **Use Case ID:** UC-004
+- **Use Case Name:** Login with Facebook
+- **Actor(s):** User (Client, Admin, Meal Designer)
+- **Description:** This use case describes the steps a user takes to log in to the Mealplanner application using their registered Facebook account.
+- **Preconditions:**
+	- The user must be registered by an admin using their emailID.
+	- Only new user's initial status in `app.person` table is "Pending".
+	- Existing user's log-in for the 1st time after app release will have status to "Pending" in `app.person`.
+- **Main Flow - Meal Planner UI:**
+	1. User clicks the "Continue with Facebook" button on the login page.
+	2. The system initiates authenticates for the user's emailID.
+	3. The backend verifies if the email exists in `app.person` table.
+	4. If valid and with successful authentication access is granted, and the user is redirected to the "Terms & Conditions" page.
+	5. User status update during Google login:
+		a. If the user's current status is "Pending", the system updates their status to "Active".
+		b. If the user is already Active, no change to status occurs.
+	6. The user is granted access to the Mealplanner application.
+- **Postconditions:**
+	- The user successfully logs in to the Mealplanner application using Facebook authentication.
+- **Alternate Flow:**
+	A1: If the email is not registered display an error: "This email is not authorized for Facebook login."
+- **Notes:**
+	- **Q/A:** A registered user can log in only through the assigned login method.
+	- **A:** The same user can login with Google or Facebook or password.
 
 <br>
 
 - **Use Case ID:** UC-005
-- **Use Case Name:** Login with Facebook
-- **Actor(s):** User
-- **Description:** This use case describes the steps a user takes to log in to the Mealplanner application using their registered Facebook account.
-- **Preconditions:**
-	- The user must be registered by an admin using their Facebook linked email address.
-	- The user is assigned only one login mode: either Google or Facebook.
-	- The new user's initial status in the database is "Pending".
-- **Postconditions:**
-	- The user successfully logs in to the Mealplanner application using Facebook authentication.
-	- Upon accepting the Terms & Conditions, the new user's status is updated to "Active".
-	- Existing users who have already accepted the Terms & Conditions retain their current status.
-- **Main Flow - Meal Planner UI:**
-	1. User clicks the "Continue with Facebook" button on the login page.
-	2. The backend verifies if the email exists in the system and if the login mode assigned is set to Facebook.
-	3. If valid, access is granted, and the user is redirected to the "Terms & Conditions" page.
-	4. User reads and either accepts or rejects the Terms & Conditions:
-		a. If the user rejects, they are redirected back to the login page.
-		b. If the user accepts and their current status is "Pending", the system updates their status to "Active".
-		c. If the user is already Active, no change to status occurs.
-	5. The user is granted access to the Mealplanner application.
-- **Alternate Flow:**
-	A1: If the email is not registered or the login mode does not match to Facebook, display an error: "This email is not authorized for Facebook login."
-- **Notes:**
-	1. **Q/A:** A registered user can log in only through the assigned login method.
-	2. The Terms & Conditions must be accepted to activate the user account for firs-time Facebook login users.
-
-<br>
-
-- **Use Case ID:** UC-006
 - **Use Case Name:** Meal Planner Login<!-- no space: same paragraph -->
-- **Actor(s):** User
-- **Description:** This use case describes the backend operations to be performed once the user log-in to application
-- **Preconditions:** User should have access to the Mealplanner application for their emailID.
+- **Actor(s):** User (Client, Admin, Meal Designer)
+- **Description:** This use case describes the backend operations to be performed once the new/existing user log-in to application
+- **Preconditions:** The user must be registered with their emailID to access the application.
 - **Main Flow: Meal Planner UI**
-	1. User should log-in to the application either with standard login or social login.
+	1. New/Existing user should log-in to the application either with standard login or social login.
 	2. If the user logs-in with social login, record the details in the table `app.social_login` for the following details:
 		- `provider`: (Google or Facebook).
 		- `provider_user_id`: "ans234shdsx" (Created by provider from id token)
 		- `access_token`: (expires in 1 hour or so).
 		- `refresh_token`: (expires in 6 months).
 		- `id_token`: unique jwt token that has user info.
-	3. Post creation of record in `app.social_login`, check if the user status is "Pending" in `app.person` table, then update the status to Active.
-	3. Create the record in Session table that records the last `timestamp` and `auth_channel` - (Standard login or Social login) of that user.
-	4. If the `auth_channel` is not known - default set to standard login.
+	3. Post creation of record in `app.social_login`, check if the user status is "Pending" in `app.person` table, then update the status to "Active".
+	4. If the user logs-in with standard login and status is Active, skip to step 5 else set status to "Active" in `app.person` table.
+	5. Create the record in Session table that records the `timestamp` and `auth_channel` - (Google, Facebook, Password) of that `person_id`.
 - **Postconditions:** 
 	- A user set to Active along with recording the log in Sessions table.
 - **Notes:** 
 	- **Q/A:**
 	  - The above social_login creation is for first time users of social login. For frequent social login, does the record to be updated?
+	  - **A:** When the existing user logs in after we push the latest release, the timestamp is derived based on the request and response when the user actually logs in and that timestamp is stored in the `app.session` table as a record.
+	  - **A:** If the same user should login with Gmail and Facebook, create a 2 separate records in `app.social_login` table one for Google and another for Facebook login.
+
+
+
