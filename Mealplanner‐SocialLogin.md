@@ -132,6 +132,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 		- `access_token`: (expires in 1 hour or so).
 		- `refresh_token`: (expires in 6 months).
 		- `id_token`: unique jwt token that has user info.
+		- `token_response:jsonb`: Check whether this field has fullName and email. If not, do another request to get and store them.
 	3. Post creation of record in `app.social_login`, check if the user status is "Pending" in `app.person` table, then update the status to "Active".
 	4. If the user logs-in with standard login and status is Active, skip to step 5 else set status to "Active" in `app.person` table.
 	5. Create the record in Session table that records the `timestamp` and `auth_channel` - (Google, Facebook, Password) of that `person_id`.
