@@ -14,6 +14,8 @@ Add Google and Facebook login support alongside the existing standard login (use
 	2. System displays a form to input user details - name, emailID, password. 
 	3. Admin fills out the form and clicks "Register".
 	4. System validates inputs and registers the user to the application with the status set to “Pending” and role defaults to "Client".
+	5. Once user registered, the table should display a user's status(pending, active, disabled/in-active). If active, it should display user's active status with which social login(s).
+	6. A page reflects the last login of a user.
 - **Postconditions:** 
 	- A new user is registered with their emailID.
 	- Registered user's data should be viewed in the Users page of Admin UI.
@@ -133,6 +135,7 @@ Add Google and Facebook login support alongside the existing standard login (use
 		- `refresh_token`: (expires in 6 months).
 		- `id_token`: unique jwt token that has user info.
 		- `token_response:jsonb`: Check whether this field has fullName and email. If not, do another request to get and store them.
+		- `is_active:boolean`: allows the system to temporarily deactivate a user's social login (for some valid reason) without permanently deleting the record. Eg.,In case Facebook login gets hacked this would give the admin the option to just disable that social login alone and keep the user active in the person table.
 	3. Post creation of record in `app.social_login`, check if the user status is "Pending" in `app.person` table, then update the status to "Active".
 	4. If the user logs-in with standard login and status is Active, skip to step 5 else set status to "Active" in `app.person` table.
 	5. Create the record in Session table that records the `timestamp` and `auth_channel` - (Google, Facebook, Password) of that `person_id`.
